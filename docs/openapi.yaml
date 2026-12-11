@@ -1,0 +1,59 @@
+openapi: 3.1.0
+info:
+  title: Protheus Integration Lab API
+  version: 1.0.0
+  description: Local simulation API. It does not connect to TOTVS Protheus.
+servers:
+  - url: http://127.0.0.1:4173
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200': { description: Local process is available }
+  /api/metrics:
+    get:
+      summary: Integration counts by state
+      responses:
+        '200': { description: Metrics summary }
+  /api/integrations:
+    get:
+      summary: List integration events
+      parameters:
+        - in: query
+          name: status
+          schema: { type: string, enum: [ALL, SUCCESS, FAILED_RETRYABLE, PROCESSING, DEAD_LETTER] }
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        '200': { description: Filtered list }
+        '400': { description: Invalid status }
+  /api/integrations/{id}:
+    get:
+      summary: Get event, payload and audit timeline
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Integration detail }
+        '404': { description: Event not found }
+  /api/integrations/{id}/retry:
+    post:
+      summary: Request a simulated retry
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string }
+        - in: header
+          name: Idempotency-Key
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 120 }
+      responses:
+        '200': { description: Simulated retry result }
+        '400': { description: Invalid idempotency key or request }
+        '404': { description: Event not found }
+        '409': { description: Retry not allowed or attempt limit reached }

@@ -1,0 +1,15 @@
+{
+  "name": "protheus-integration-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador local de integrações REST inspiradas em cenários de suporte ao TOTVS Protheus.",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test",
+    "check": "node --check server/index.js && node --check server/store.js && node --check server/domain/errors.js && node --check server/domain/integration-service.js && node --check server/adapters/protheus-mock-adapter.js && node --check public/js/api.js && node --check public/js/app.js && node --check public/js/format.js && node --check tests/api.test.js && node --check tests/integration-service.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
